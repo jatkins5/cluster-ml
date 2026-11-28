@@ -63,13 +63,41 @@ The systematic radio--X-ray offset in the LoVoCCS predictions (section~\ref{sec:
 A useful diagnostic would compare the two models' residuals for matched simulated observations at fixed mass, observing redshift, and pseudo-TSC, then test whether the observed offset is consistent with those biases.
 \todo{trying to run this diagnostic at the moment}
 \suggestion{The matched 3\,Mpc offset diagnostic already exists in
-\texttt{runs/followup\_20261103T180830Z/offset/}. Replace the suggestion
-to launch it with a discussion of that completed analysis after reviewing
-its conditional summaries. It uses both simulation snapshots and tests
+\texttt{runs/followup\_20261103T180830Z/offset/}; the TODO and the
+preceding ``useful diagnostic would'' sentence can be replaced with a
+discussion of it. It uses both simulation snapshots and tests
 hypothetical true-age bins for observed targets, whose actual collision
 ages are unknown; it is not an age calibration. Do not directly
 substitute its mixed-snapshot mean residual for the median offset of the
-15 observed systems.}
+15 observed systems. Draft paragraph:
+
+To test whether the offset reflects regression biases that differ between
+the two models, we compared held-out single-observation predictions of the
+3\,Mpc radio model and its matched X-ray control for the same simulated
+observations, averaging over seeds and resampling parent halos with all of
+their snapshots, projections and realizations. Averaged over the 352
+parents, the simulated radio-minus-X-ray offset is $+0.010$\,Gyr (95 per
+cent interval $[-0.049, +0.069]$), far smaller than the observed median of
+0.49\,Gyr. The simulated offset depends on the true age: across cells of
+mass and observing redshift, radio predicts older ages than X-rays for the
+youngest systems (median offset $+0.21$\,Gyr for pseudo-TSC below
+0.5\,Gyr) but younger ages for the oldest ($-0.50$\,Gyr between 2 and
+4\,Gyr), because the radio model regresses more strongly toward the
+mean. Because the observed clusters' true ages are unknown, we compared each
+observed offset with simulated observations matched in mass (within
+0.2\,dex), observing redshift (0.015) and X-ray exposure (a factor of 2),
+separately for four hypothetical true-age ranges. For six of the 11
+clusters with weak-lensing masses, the observed offset exceeds the
+simulated expectation in every age range; for three (A1650, A1750 and
+A401) it is smaller than expected if those clusters are young. Under these
+matched conditions, differing regression biases alone do not account for
+most of the observed offset. It is instead consistent with differences
+between the simulated and observed images that the forward models do not
+capture, such as emission physics, brightness calibration or centring, but
+the diagnostic does not identify which. These comparisons use the five
+models matched to each held-out mock rather than the 25-model observed
+ensemble, finite matching calipers rather than an exact calibration, and
+intervals conditional on the fitted models.}
 
 The uncertainty measures in section~\ref{sec:methods} describe variation across training seeds and halo resampling conditional on fitted models.
 They do not include retraining on new halo populations, and a per-cluster age uncertainty would additionally need to account for viewing direction, the mapping from pseudo-TSC to a particular collision, and differences in emission physics and sample selection between simulations and observations.
