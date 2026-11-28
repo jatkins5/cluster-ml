@@ -38,30 +38,9 @@ Interpreting residual differences requires comparisons between matched source de
 The decline from clean-map to forward-modelled radio performance combines changes in resolution, aperture, background, and observing depth.
 It reinforces the importance of observational realism emphasized by \citet{Bottrell2019}, while leaving the contribution of each change unresolved.
 
-Although the clean bands are complementary, adding the 1 \,Mpc radio input to X-rays did not give a demonstrated gain under forward modeling.
-That comparison and the encouraging radio/mass result require matched folds, and the joint model still needs a test using the larger radio aperture.
-\todo{should run 3Mpc box size, and also rerun with the fold partitions fixed - trying to run this now}
-\suggestion{Replace the former request for matched reruns with the
-completed results: In the matched 3\,Mpc comparison, adding radio to
-X-rays changes single-observation $R^2$ from 0.403 to 0.401
-($\Delta R^2=-0.002$, conditional 95 per cent interval
-$[-0.057,+0.057]$). Adding radio to noisy mass measurements improves
-$R^2$ from 0.176 to 0.305 ($\Delta R^2=+0.129$,
-$[+0.068,+0.190]$). These comparisons use matching outer and inner
-partitions. In the matched 1\,Mpc comparison, adding radio to X-rays
-changes $R^2$ from 0.414 to 0.426 ($\Delta R^2=+0.011$, conditional 95 per
-cent interval $[-0.033,+0.056]$), again with no resolved gain. The absence
-of a resolved joint/X-ray gain does not establish that the modalities
-contain identical information. In the clean pooled inputs, adding X-rays
-to radio gives a five-seed ensemble increment of $+0.039$ (conditional
-parent-bootstrap interval $[+0.003,+0.075]$), while the mean per-seed
-increment ($+0.037\pm0.032$, paired-seed $p=0.064$) is not resolved across
-seed-dependent training and partitions. Both the 1 and 3\,Mpc matched
-reruns are now complete, so the preceding main-text sentences (``That
-comparison \ldots\ require matched folds, and the joint model still needs
-a test using the larger radio aperture'') and the red TODO can be removed
-together with adopting this text. The two apertures use different mock
-placements, so these comparisons do not isolate the effect of aperture.}
+Under forward-modelling, the radio data adds information beyond noisy mass measurements, but combining them with X-ray image gave no significant performance increase at either aperture.
+One conclusion could be that that much of the radio image contribution beyond mass is already available from X-ray images, which carry a more faithful merger signal.
+The clean inputs still grant small improvement for the joint model, showing that the two bands are not fully redundant, and the forward-modelled results show non-significant gains, so it remains possible that a modest remaining radio contribution is present but unresolved at this level of statistical power.
 
 In the matched optical experiment, idealized galaxy-structure features improved prediction beyond mass, redshift, and richness, but added no demonstrated gain to the X-ray inputs.
 However, this conclusion can only apply to the actually-tested inputs and models; we cannot conclude that the observationally-degraded bands contain completely identical information.
@@ -70,12 +49,9 @@ However, this conclusion can only apply to the actually-tested inputs and models
 However, when we located the outermost thresholded peak in our projected maps, we did not find a positive relation to the legacy snapshot-based catalogue time used in this diagnostic (figure~\ref{fig:relic_null}); the event selection of that time and its association with a particular peak are not established.
 Several events can contribute to the present-day cluster emission, so the outermost peak need not belong to any single recorded collision.
 Testing the event-associated relation would therefore require matching the \citet{Lee2025} three-dimensional relic selection, merger association, and sample cuts.
-\todo{looking into whether doing this is doable now}
-\suggestion{Update this TODO to reflect the existing six-halo feasibility
-pilot in \texttt{runs/followup\_20261103T180830Z/}. It found candidate
-opposite-side structures in five halos, but the event associations remain
-unvalidated. It does not yet test a population separation--age relation;
-the projected-peak figure has been regenerated for the current maps.}
+As a first step, we ran a pilot study on six halos, each selected to have a single merger in the last 2 Gyr with mass radio $\geq 0.1$.
+Applying 3D selection cuts modelled on \citet{Lee2025} to regenerated 1.4 GHz emission, we found candidate opposing structures in five of the six halos at $z=0$, though only some of the pairs are in line with the collision axis.
+We have not yet verified that these structures were produced by the selected merger rather than by other events, which we will validate by following the structure evolution at finer time sampling.
 
 Agreement in the selected morphological summaries (section~\ref{sec:fwd}) does not establish agreement in all features available to the CNN, including component positions and orientations.
 Unmodelled interferometric flux recovery and observation-specific X-ray response can therefore still affect transfer to observed clusters.
