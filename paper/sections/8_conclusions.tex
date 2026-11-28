@@ -1,21 +1,22 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-We trained convolutional neural networks (CNNs) on TNG-Cluster radio and X-ray maps to infer pseudo-TSC, a merger-score-derived indicator of recent merger activity, and applied the CNNs to LoVoCCS observations.
-For clean inputs pooling three projections per cluster, mean out-of-fold $R^2$ was 0.498 for radio, 0.511 for X-rays, and 0.535 for joint inputs.
-Radio predictions remained informative within mass bins and after equalizing integrated emission, although correlations between mass, luminosity, and morphology prevent a complete separation of their contributions.
+In this paper, we trained convolutional neural networks (CNNs) on radio and X-ray images from TNG-Cluster to predict pseudo-TSC, an indicator of recent merger activity, and applied the models to predict pseudo-TSC for 26 clusters in the LoVoCCS survey.
+When predicting inputs pooling all three cluster projections, mean out-of-fold $R^2$ was 0.498 for radio, 0.511 for X-ray, and 0.535 for the combined prediction.
+Pseudo-TSC predictions from radio data remained informative within mass bins, and after equalizing integrated emission.
+However, correlation between mass, luminosity, and morphology prevents separating their individual contributions.
 
-A median 99.6 per cent of unfiltered radio weight arose in gas with $n_\text{H}>10^{-4}$ cm$^{-3}$, including in cold gas.
-This motivated restricting the emitting gas to the diffuse environment targeted by the shock model, and illustrates the need to check which gas phases dominate synthetic observables.
+A median of 99.6\% of the images' radio weight arose in gas with $n_\text{H}>10^{-4}$ cm$^{-3}$, including in cold gas.
+This motivated cutting gas emission from overly-dense pixels, restricting the emission to the diffuse gas environment, where the shock model is valid.
 
-Under forward-modelling, five-model ensembles score $R^2=0.196$ for individual 3 Mpc radio observations and 0.406 for the X-ray model used for the LoVoCCS predictions.
-In matched comparisons, adding 3 Mpc radio images to noisy mass measurements improved single-observation $R^2$ by 0.129, with 95\% interval $[0.068, 0190]$, but adding radio images to matched X-ray controls gave no significant improvement at either 1 or 3 Mpc aperture.
-The complementary between radio and X-ray data was therefore not demonstrated under realistic observing conditions.
-A separate exposure experiment found diminishing X-ray performance gains beyond approximately 50 ks.
+After forward-modelling the images derived from TNG-Cluster, five-model ensembles score $R^2=0.195$ for individual 3 Mpc radio observations and 0.406 for the X-ray model used for the LoVoCCS predictions.
+In matched comparisons, combining 3 Mpc radio images with noisy mass measurements improved the single-observation $R^2$ by 0.129, with 95\% interval $[0.068, 0.190]$.
+However, combining radio images with matched X-ray controls demonstrated no significant improvement at either 1 or 3 Mpc aperture, and thus the complementarity between radio and X-ray data in the clean case was not replicated in realistic observing conditions.
+A separate exposure experiment found diminishing gains to X-ray predictive performance beyond approximately 50 ks exposure times.
 
-Application to LoVoCCS yielded radio predictions for 26 clusters and X-ray predictions for 15.
-In the overlapping sample, the rankings correlated at $\rho=0.675$, but radio assigned older ages to 14 of the 15 systems, with a median offset of 0.49 Gyr.
-This demonstrates consistency of ordering alongside an unresolved difference in proxy-age scales.
+We computed merger predictions for 26 LoVoCCS clusters, all from radio data and 15 from X-ray data.
+For the sample with both predictions, the rankings correlated at $\rho=0.675$, but radio assigned older ages to all but one cluster, with a median offset of 0.49 Gyr.
+Thus, the merger age predictions were demonstrably consistent, but their proxy-age scales appear to differ.
 
-The experiments establish recoverable merger history information in simulated cluster observations.
-Inference of physical collision ages still requires independent merger constraints, robust emission and observing models, and uncertainty calibration that accounts for the compressed predicted age range and the 4 Gyr label cap.
+Our experiments establish that information about merger histories is encoded in simulated cluster observations.
+However, inference of physical collision ages still requires independent constraints on the merger events, robust emission and observing models, and uncertainty calibration accounting for the compressed age range predictions.
