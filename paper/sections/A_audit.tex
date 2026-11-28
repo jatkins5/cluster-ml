@@ -1,10 +1,68 @@
-\section{Pipeline Checks}
-\label{app:audit}
-\begin{itemize}
-  \item Checkpoint selection on the test fold: $+0.043$ (baselines),
-        $+0.32$ (mock transfer); fixed with inner-split selection.
-  \item Weight-centroid centring (median 0.70\,\rfive\ off).
-  \item Name-key and cutout-size bugs (17 $\to$ 25 real clusters).
-  \item X-ray stretch; X-ray background normalisation; background sky-area
-        scaling.
-\end{itemize}
+% Appendix text commented out for now; the original Pipeline Checks text is kept below.
+% \section{Pipeline Checks}
+% \label{app:audit}
+% \begin{itemize}
+%   \item Checkpoint selection on the test fold: $+0.043$ (baselines),
+%         $+0.32$ (mock transfer); fixed with inner-split selection.
+%   \item Weight-centroid centring (median 0.70\,\rfive\ off).
+%   \item Name-key and cutout-size bugs (17 $\to$ 25 real clusters).
+%   \item X-ray stretch; X-ray background normalisation; background sky-area
+%         scaling.
+% \end{itemize}
+
+\section{Negative results}
+\label{app:negative}
+% Text of this appendix stays in sections/B_negative_results.tex (no longer \input in main.tex);
+% only its figures are kept here.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{fig_relic.pdf}
+  \caption{Distance of the outermost radio peak from the halo centre
+  against the legacy snapshot-based catalogue time since collision, one point per projection,
+  for peaks detected in the GroupPos-centred, density-cut 144\,MHz maps
+  (regenerated synchrotron weights). Peaks are local maxima of the
+  Gaussian-smoothed (50\,kpc) arcsinh-stretched map within the
+  0.3--2\,$r_{500}$ annulus, above 25 per cent of the smoothed annulus
+  maximum and at least 600\,kpc apart; this is not a threshold on linear
+  flux. The dashed line is a shock moving at a
+  constant 1500\,km\,s$^{-1}$. There is no positive relation under this
+  diagnostic: Spearman $\rho = -0.177$ over the 258 halos with TSC $\leq 2$\,Gyr
+  (mean over each halo's projections; halo-bootstrap 95 per cent interval
+  $[-0.292, -0.058]$), a weak negative association, and $-0.056$
+  $[-0.315, +0.209]$ for the 52 halos whose stored catalogue mass ratio is
+  $\geq 0.1$; projections are not independent, so statistics are per halo.
+  The event selection of the legacy time and whether the stored ratio
+  refers to the same event are not established, so this is not a test
+  of an event-associated relic relation. Every
+  projection has several peaks (median 5), so ``outermost peak'' is a
+  loose proxy for a relic.}
+  \label{fig:relic_null}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{fig_aug.pdf}
+  \caption{CNN with and without diffusion-generated training samples,
+  5-fold out-of-fold $R^2$ with checkpoints selected on held-out training
+  clusters: root-mean-square error overall and within bins of merger time
+  (merger-catalogue TSC); bars are the mean of three paired seeds, dots the
+  individual seeds. Overall $R^2$ is unchanged ($0.398 \to 0.404$,
+  $\Delta = +0.006 \pm 0.021$). This exploratory augmentation experiment did
+  not demonstrate a reliable improvement; because the generator was not
+  isolated from downstream test clusters, neither the overall difference
+  nor the age-bin shifts provide an independent estimate of the
+  augmentation effect.}
+  \label{fig:aug}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{camels_mass_tsc.png}
+  \caption{CAMELS zooms: mass against the proxy merger time. Adding these systems
+  to training did not improve prediction on held-out TNG clusters.
+  Because both the simulation domain and merger-label definition change,
+  this experiment does not isolate whether image differences, label
+  differences, or their combination limit transfer.}
+  \label{fig:camels}
+\end{figure}
