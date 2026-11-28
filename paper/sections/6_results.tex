@@ -272,8 +272,18 @@ This latter comparison does not establish agreement independent of mass.
 
 Radio assigned older proxy ages to 14 of the 15 systems, with a median paired offset of 0.49 Gyr.
 The median radio and X-ray predictions for these 15 systems were 1.16 and 0.83 Gyr, respectively; the difference of these medians is not the median paired offset.
-The origin of this offset remains unidentified.
+The matched simulated comparison below shows that differing regression biases do not account for most of the offset.
 The correlated rankings show cross-band consistency, but the age scales are not interchangable, and neither has been validated against independent constraints on the merger time.
+
+To test whether the offset reflects differing regression biases between the two models, we compared held-out single-observation predictions of the 3 Mpc radio model and its matched X-ray control for the same simulated observations.
+We averaged over seeds and resampled parent halos with all of their snapshots, projections, and realizations.
+Averaged over the 352 parent halos, the simulated radio minus X-ray offset was $+0.010$ Gyr, with 95\% interval $[-0.049, +0.069]$.
+The simulated offset depended on the true age: across cells of mass and observing redshift, radio predicted older ages than X-rays for the youngest systems (with median offset $+0.21$ Gyr for pseudo-TSC below 0.5 Gyr), but younger ages for the oldest ($-0.50$ Gyr between 2 and 4 true Gyr).
+Because the observed clusters' true ages are unknown, we compared each observed offset with simulated observations with matched masses (within 0.2 dex), observing redshoft (within 0.015), and X-ray exposure (within a factor of 2), separately for four hypothetical true age ranges (0-0.5, 0.5-1, 1-2, and 2-4 Gyr).
+The mass matching restricted this comparison to the 11 of the 15 clusters with weak-lensing masses.
+For six of these, the observed offset exceeded the simulated expectation in every age range; for three clusters (A1650, A1750, and A401), the offset was smaller than expected if those clusters are young.
+\todo{what about other clusters?}
+These comparisons use the five models matched to each held-out mock, finite matching calipers, and intervals conditional on the fitted models. 
 
 \begin{figure}
   \centering

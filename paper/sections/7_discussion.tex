@@ -60,44 +60,12 @@ The joint model also locks the relative radio--Xray positional offsets removed b
 Greater X-ray depth improves performance with diminishing returns in the exposure experiment (figure~\ref{fig:xray_depth}).
 
 The systematic radio--X-ray offset in the LoVoCCS predictions (section~\ref{sec:lovoccs}) could arise from modality-dependent emission physics, brightness calibration, aperture and centering choices, or differences in regression bias.
-A useful diagnostic would compare the two models' residuals for matched simulated observations at fixed mass, observing redshift, and pseudo-TSC, then test whether the observed offset is consistent with those biases.
-\todo{trying to run this diagnostic at the moment}
-\suggestion{The matched 3\,Mpc offset diagnostic already exists in
-\texttt{runs/followup\_20261103T180830Z/offset/}; the TODO and the
-preceding ``useful diagnostic would'' sentence can be replaced with a
-discussion of it. It uses both simulation snapshots and tests
-hypothetical true-age bins for observed targets, whose actual collision
-ages are unknown; it is not an age calibration. Do not directly
-substitute its mixed-snapshot mean residual for the median offset of the
-15 observed systems. Draft paragraph:
 
-To test whether the offset reflects regression biases that differ between
-the two models, we compared held-out single-observation predictions of the
-3\,Mpc radio model and its matched X-ray control for the same simulated
-observations, averaging over seeds and resampling parent halos with all of
-their snapshots, projections and realizations. Averaged over the 352
-parents, the simulated radio-minus-X-ray offset is $+0.010$\,Gyr (95 per
-cent interval $[-0.049, +0.069]$), far smaller than the observed median of
-0.49\,Gyr. The simulated offset depends on the true age: across cells of
-mass and observing redshift, radio predicts older ages than X-rays for the
-youngest systems (median offset $+0.21$\,Gyr for pseudo-TSC below
-0.5\,Gyr) but younger ages for the oldest ($-0.50$\,Gyr between 2 and
-4\,Gyr), because the radio model regresses more strongly toward the
-mean. Because the observed clusters' true ages are unknown, we compared each
-observed offset with simulated observations matched in mass (within
-0.2\,dex), observing redshift (0.015) and X-ray exposure (a factor of 2),
-separately for four hypothetical true-age ranges. For six of the 11
-clusters with weak-lensing masses, the observed offset exceeds the
-simulated expectation in every age range; for three (A1650, A1750 and
-A401) it is smaller than expected if those clusters are young. Under these
-matched conditions, differing regression biases alone do not account for
-most of the observed offset. It is instead consistent with differences
-between the simulated and observed images that the forward models do not
-capture, such as emission physics, brightness calibration or centring, but
-the diagnostic does not identify which. These comparisons use the five
-models matched to each held-out mock rather than the 25-model observed
-ensemble, finite matching calipers rather than an exact calibration, and
-intervals conditional on the fitted models.}
+The matched simulated comparison (section~\ref{sec:lovoccs}) indicates that different regression biases between the two models do not on their own account for the observed offset.
+Thus, the difference more likely reflects information not captured by the forward-modelled images, such as brightness calibration, emission physics, or centering.
+The model biases themselves depend on the true ages, with radio predicting younger ages for old systems and older ages for younger ones, consistent with stronger mean regression in the radio model.
+The amount of each cluster's offset the biases could explain thus depends on its true age, which is unknown.
+Since neither age scale has been validated against independent merger constraints, we cannot determine from the offset which band's age predictions are more accurate.
 
 The uncertainty measures in section~\ref{sec:methods} describe variation across training seeds and halo resampling conditional on fitted models.
 They do not include retraining on new halo populations, and a per-cluster age uncertainty would additionally need to account for viewing direction, the mapping from pseudo-TSC to a particular collision, and differences in emission physics and sample selection between simulations and observations.
@@ -106,33 +74,17 @@ Calibration and coverage of those probabilities, especially for the no-crossing 
 Interpreting predictions as physical collision ages requires independent merger constraints and validation of transfer to observed clusters.
 
 The contrastive pilot's poor performance applies to the tested frozen-encoder configuration (section~\ref{sec:loss_head}).
-Its cause remains unresolved; alternative pair construction and encoder fine-tuning require controlled comparisons before broader conclusions about contrastive learning can be drawn \citep{Chadayammuri2026}.
-\suggestion{Give the citation a reason: One plausible contributor is that contrastive representations of cluster images are organized mainly by mass, with merger history as a weaker secondary trend \citep{Chadayammuri2026}; a frozen encoder with a small regression head may therefore expose merger timing poorly, which encoder fine-tuning would test.}
+One possible contributor is that contrastive representations of cluster images are organized primarily by mass, with merger history as a weaker secondary variable \citep{Chadayammuri2026}; therefore, a frozen encoder with a small regression head may not strongly represent merger timing.
+We did not directly probe our representations for mass and pseudo-TSC representations, which would check whether this is the case for our model.
+Additionally, fine-tuning the encoder would allow representations to be optimized to represent merger history more prominently, and would provide evidence for whether this is the correct explanation.
 
-Using the diffusion model to generate synthetic data did not provide any performance improvement.
-\suggestion{Use ``did not demonstrate a reliable improvement in this
-exploratory comparison'' in place of ``did not provide any performance
-improvement.'' The historical point estimate changed slightly, and the
-comparison does not establish equivalence or an independent augmentation
-effect.}
+
+Using the diffusion model to generate synthetic data did not demonstrate consistent improvement in this exploratory comparison.
 Because the data generation was not isolated from downstream test clusters, however, the comparison does not provide an independent estimate of the effect of augmentation, and the leakage does not establish why the observed difference was small.
-\todo{this may be possible to do, but may be involved - investigating}
 The comparison to CAMELS data combines a change in simulation domain with a change in merger-label definition, preventing attribution of its negative outcome to either factor.
 
 Next steps should therefore focus on making the inference more physically interpretable and observationally testable.
-The radio prescription needs to be reconciled with the generated maps, and sensitivity to the emitting-gas selection, fold assignment, and observing conditions should be established.
-\suggestion{Update the former prescription-mismatch paragraph: The
-radio maps and CNN comparisons have now been regenerated using the
-synchrotron-coefficient implementation. Under the adopted global flux
-calibration, old and new predictive scores are broadly similar, but
-changed partitions and, for mass-conditioned models, changed noisy
-measurements prevent attributing their differences solely to the
-emission prescription. This does not establish equivalence of the
-models or validate the physical emission calculation. The revised Methods
-derivation should be checked against the implemented lookup table;
-the morphology, power--mass, gas-phase and figure diagnostics have also
-been regenerated. Sensitivity to emitting-gas selection and observing conditions
-remains an open scientific question.}
+Sensitivity to the observing conditions and emitting-gas selection should be established before treating the inferred age scale as robust to these modelling choices.
 Validation should combine matched observing models with tests across independent simulation suites using consistent collision labels.
 For real clusters, external dynamical constraints can test the inferred ordering and timescale; weak-lensing and spectroscopic modelling of A3376 \citep{MonteiroOliveira2017} provides one example.
 Such comparisons must identify whether the constrained encounter is the event represented by the proxy before using inferred ages to study merger-driven particle acceleration.
