@@ -165,7 +165,7 @@ Comparisons with observed halo and relic relations remain contextual, as frequen
 
 \begin{table*}
   \centering
-  \caption{Realistic-pipeline accuracy using regenerated radio inputs, the retained X-ray reference and matched X-ray controls:
+  \caption{Realistic-pipeline accuracy using regenerated radio inputs, the X-ray model used for the LoVoCCS predictions, and matched X-ray controls:
   out-of-fold $R^2$ on the 352 snapshot-99 clusters, training on snapshots
   99 + 91, seeds 42--46. Pooled-view: 3 projections pooled and realizations
   averaged per cluster, mean $\pm$ s.d.\ over single-seed models (a
@@ -174,8 +174,9 @@ Comparisons with observed halo and relic relations remain contextual, as frequen
   are, by the 5-seed ensemble or by one model (mean over seeds).
   $\rho({\rm pred}, M)$: Spearman correlation of the pooled-view prediction
   with \mfive. Training and inner checkpoint selection both use pooled
-  views. The reused X-ray reference has different folds from the new
-  joint models; each matched X-ray control shares its joint model's X-ray
+  views. The X-ray model used for the LoVoCCS predictions was trained earlier on
+  the same X-ray inputs as the 1\,Mpc control but with different folds from the
+  joint models, so it is not directly comparable with them; each matched X-ray control shares its joint model's X-ray
   inputs, outer folds and inner-selection halos. The two controls differ in
   mock placements, so the rows do not isolate the effect of radio aperture.
   Box sizes refer to the radio images.}
@@ -189,7 +190,7 @@ Comparisons with observed halo and relic relations remain contextual, as frequen
     Radio, 3\,Mpc, reduced source contrast$^a$& $0.246 \pm 0.021$ & 0.209 & 0.180 & $-0.49$ \\
     Mass only (noisy measurement)$^b$         & $0.175 \pm 0.006$ & 0.176 & 0.175 & $-0.90$ \\
     Radio 3\,Mpc + mass$^b$                   & $0.316 \pm 0.028$ & 0.305 & 0.252 & $-0.70$ \\
-    X-ray (retained reference)                 & $0.444 \pm 0.030$ & 0.406 & 0.311 & $-0.73$ \\
+    X-ray (model used for LoVoCCS predictions) & $0.444 \pm 0.030$ & 0.406 & 0.311 & $-0.73$ \\
     X-ray control matched to 1\,Mpc radio    & $0.460 \pm 0.016$ & 0.414 & 0.316 & $-0.74$ \\
     Radio 1\,Mpc + X-ray                      & $0.436 \pm 0.029$ & 0.426 & 0.333 & $-0.81$ \\
     X-ray control matched to 3\,Mpc radio    & $0.445 \pm 0.027$ & 0.403 & 0.315 & $-0.75$ \\
