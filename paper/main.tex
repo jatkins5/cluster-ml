@@ -21,13 +21,15 @@
 \usepackage{url}
 
 \graphicspath{{figures/}}
+% mnras.cls sets \flushbottom, which stretches paragraph gaps to equalise column heights.
+\raggedbottom
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\stale}[1]{\textcolor{orange}{[STALE: #1]}}
 % Paragraph form supports proposed prose, displayed equations, and tables.
 % Set \showsuggestionsfalse to hide the review annotations.
 \newif\ifshowsuggestions
-\showsuggestionstrue
+\showsuggestionsfalse
 \newcommand{\suggestion}[1]{%
   \ifshowsuggestions
     \par\smallskip\begingroup
@@ -37,7 +39,7 @@
 % Passages Pangram flagged as AI-generated, marked by scripts/pangram_highlight.py.
 % Set \showpangramfalse to hide; `pangram_highlight.py --clear` removes the markers.
 \newif\ifshowpangram
-\showpangramtrue
+\showpangramfalse
 \definecolor{pangramflag}{RGB}{204,0,102}
 \newcommand{\pangramon}{\ifshowpangram\color{pangramflag}\fi}
 \newcommand{\pangramoff}{\ifshowpangram\normalcolor\fi}
@@ -64,10 +66,12 @@ I. Dell'Antonio$^{1}$
 \\
 $^{1}$ Brown University, $^2$ University of Connecticut}
 
-\date{Accepted XXX. Received YYY; in original form ZZZ}
+\date{}
 \pubyear{2026}
 
 \begin{document}
+\hypersetup{pdftitle={Timing galaxy cluster mergers from radio and X-ray images with simulation-trained networks},
+  pdfauthor={J. Atkins, C. Kong, I. Dell'Antonio}}
 \label{firstpage}
 \pagerange{\pageref{firstpage}--\pageref{lastpage}}
 \maketitle
@@ -89,14 +93,14 @@ analysis -- methods: numerical
 \input{sections/7_discussion}
 \input{sections/8_conclusions}
 
-\section*{Acknowledgements}
+% \section*{Acknowledgements}
 
-
-\section*{Data Availability}
+% \section*{Data Availability}
 
 \bibliographystyle{mnras}
 \bibliography{refs}
 
+\clearpage
 \appendix
 
 \input{sections/A_audit}

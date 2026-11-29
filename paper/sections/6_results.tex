@@ -54,7 +54,7 @@ Repeating the analysis at 1.4 GHz, on the same clusters and folds, changed the s
 \begin{figure*}
   \centering
   \includegraphics[width=\textwidth]{fig_baselines.pdf}
-  \caption{What the radio image adds. Left: out-of-fold $R^2$ for
+  \caption{Left: out-of-fold $R^2$ for
   pseudo-TSC on the same 352 clusters -- ridge regression on
   halo mass, on total radio flux, and on five scalars (mass, \rfive, total
   flux, mean and filling fraction of the stretched map), each on the five
@@ -117,7 +117,7 @@ The corresponding scores for the pooled input models, averaged over the differen
 To test sensitivity of the brightness contrast of the simulated radio emission, we applied an arcsinh compression to the source profile, then rescaled it to retain the same total physical flux before beam convolution and background injection.
 This reduces the relative contribution of the brightest regions compared to fainter regions.
 This injected source modification is separate from the final $\operatorname{arcsinh}(S/\sigma_{\rm rms})$ preprocessing applied to all inputs.
-While the models predicting on larger boxes performed better, injection placements were also changed, so the effect of field size was not completely isolated.
+While the models predicting on larger boxes performed better, injection placements were also changed, so the effect of field size was not isolated.
 
 The radio/mass comparison and the separate 3 Mpc joint/X-ray comparison use matching outer folds and inner-selection halos between conditions.
 The mass comparison also uses the same fixed noisy-mass measurements in both conditions and across seeds.
@@ -152,7 +152,7 @@ After applying the density cut, the 144 MHz power of the full projected map ($\p
 Restricting the emission to the 3 Mpc injection box resulted in a slope of $2.39\pm0.18$ and scatter of 0.91 dex.
 Both use the logarithm of each cluster's projection-averaged linear power.
 Residuals from the full-map relation decreased with pseudo-TSC, with Spearman $\rho=-0.32$.
-Thus, recently disturbed systems tend to be brighter at a fixed mass.
+Thus, recently disturbed systems tend to be brighter at fixed mass.
 The normalization was set globally from the observed halo-power relation.
 
 \begin{table*}
