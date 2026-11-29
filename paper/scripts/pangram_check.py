@@ -188,12 +188,13 @@ def extract_file(path: Path, labels, cites):
     tex = resolve_citations(tex, cites)
     tex = resolve_refs(tex, labels)
 
-    captions = []
+    captions = []  # (position, text), sent in document order
     for env in FLOAT_ENVS:
         for s, e, body in env_spans(tex, env):
-            for _, _, args in macro_spans(body, "caption"):
+            for cs, _, args in macro_spans(body, "caption"):
                 if args:
-                    captions.append(args[-1])
+                    captions.append((s + cs, args[-1]))
+    captions = [c for _, c in sorted(captions)]
     for env in FLOAT_ENVS + DISPLAY_ENVS:
         for s, e, _ in reversed(env_spans(tex, env)):
             tex = tex[:s] + tex[e:]

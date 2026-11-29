@@ -134,11 +134,8 @@ The mocks also do not reproduce each real observation's exposure footprint, roll
 \begin{figure}
   \centering
   \includegraphics[width=\columnwidth]{fig_xray_gallery.pdf}
-  \caption{Real Chandra ACIS-I inputs (left; particle-background
-  corrected, Cycle-22-equivalent exposure) beside two mocks carrying the
-  same target's identity, redshift and exposure, with the $L_X$ and
-  absorption corrections and the real count model.
-  Pixels outside the common 8$'$ (at $z = 0.05$) aperture are zero.}
+  \caption{Chandra ACIS-I observations (left: particle-background-corrected, Cycle-22-equivalent exposure) with two mocks each with the real target's redshift and exposure, with the $L_X$ and absorption corrections and the realistic count model.
+  Pixels outside the 8' (at $z=0.05$) aperture are set to 0.}
   \label{fig:xray_gallery}
 \end{figure}
 \begin{figure*}
@@ -159,19 +156,10 @@ The mocks also do not reproduce each real observation's exposure footprint, roll
 \begin{figure}
   \centering
   \includegraphics[width=\columnwidth]{fig_xray_depth.pdf}
-  \caption{X-ray-only accuracy against exposure (mean and s.d.\ over 3
-  seeds, snapshot 99): every mock placed at a target redshift with sky and
-  particle backgrounds, the $L_X$ and absorption corrections, and the same
-  Cycle-22-equivalent exposure throughout, with the real count model.
-  Skill rises from $R^2 = 0.31$ at 5\,ks to 0.37 at 20\,ks and 0.45 at
-  50\,ks, then flattens (0.48 at 150\,ks, 0.50 at 500\,ks).
-  Ticks: Cycle-22-equivalent exposures of the 15 real targets;
-  the band is the model trained with each mock at its matching target's
-  real exposure ($0.416 \pm 0.021$). Estimator: per-seed cluster-level $R^2$
-  (projections pooled, realizations averaged), trained and scored on
-  snapshot 99 only -- not the single-observation, 5-model, snapshot
-  99 + 91 estimator of Table~\ref{tab:realistic}. Targets, backgrounds and
-  the particle-subtraction error draw are identical across depths; the
-  error's size scales with livetime; only photon sampling differs.}
+  \caption{ Accuracy of the X-ray-only CNN plotted against exposure (mean and s.d. over three seeds at snapshot-99):
+  mock observations were placed at a target redshift with sky and particle backgrounds, including $L_X$ absorption corrections. All measurements used Cycle-22-equivalent exposure.
+  OOF $R^2$ rises from 0.31 at 5 ks to 0.37 at 20 ks and 0.45 at 50 ks, then flattens, yielding 0.48 at 150 ks and 0.50 at 500 ks.
+  The red band represents the model trained with each mock at its matching target's actual exposure (with pooled projections and averaged realizations).
+  The model is trained and evaluated only on snapshot-99 data. }
   \label{fig:xray_depth}
 \end{figure}

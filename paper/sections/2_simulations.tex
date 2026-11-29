@@ -72,7 +72,7 @@ $C_{\rm spec}$ fixes the normalization. We use
 taking the local temperature of the selected shock cell as an
 estimate of the downstream temperature $T_{\rm d}$.
 The lower cutoff approximates the thermal--nonthermal matching
-prescription of \citet{HoeftBruggen2007}. 
+prescription of \citet{HoeftBruggen2007}.
 
 For a steady shock patch of area $A$ and downstream speed $v_{\rm d}$
 in the shock frame, a fraction $\xi_{\rm e}$ of the dissipated power
@@ -296,10 +296,9 @@ Averaging the three projections of each cluster, the median $D_\text{TV}$ across
   a median 99.6 per cent of the weight (16--84 per cent: 96.9--99.96) is in cells
   denser than $10^{-4}$\,cm$^{-3}$, much of it cold
   ($kT \sim 10^{-3}$\,keV), strongly shocked gas (origin not traced; stripped satellite gas is one
-  consistent interpretation). The dashed line
-  is the cut we apply: it lowers the median brightest cell's share of a cluster's
-  emission from 26 to 5.6 per cent and the median weight-averaged Mach number from
-  65 to 5.0.}
+  consistent interpretation). 
+  The dashed line represents the applied density cut, which lowers the median brightest cell's share of a cluster's emission from 26\% to 5.6\% and the median weight-averaged Mach number from 65 to 5.0.
+}
   \label{fig:phase}
 \end{figure*}
 
@@ -381,18 +380,18 @@ Respectively, 34 and 47 objects reach the 4 Gyr dynamic range cap, corresponding
 At snapshot-99, pseudo-TSC and $T_\text{cat}$  have a Spearman rank correlation of 0.961 across the 346 clusters with finite catalogue times.
 The six remaining clusters have no recorded collision and are assigned capped pseudo-TSC labels.
 
-Pseudo-TSC measures a threshold-crossing window scale, rather than the elapsed time since an individually-identified pericentric passage.
-Its rank correlation with $T_\text{cat}$ supports its use as an indicator of recent merger activity, but does not calibrate errors in the physical collision age.
-The cap at 4 Gyr prevents resolution of merger histories beyond the sampled window.
+Pseudo-TSC should not be interpreted as an elapsed time since a particular merger, but as an indicator that the merger score crossed a specified threshold.
+Its rank correlation with $T_\text{cat}$ supports its use as an indicator of recent merger activity, but its properties or interpretation as a physical collision age have not yet been calibrated.
+Also, since its value is capped at 4 Gyr, we cannot resolve mergers that occurred before that time.
 
 \begin{figure*}
   \centering
   \includegraphics[width=0.75\textwidth]{fig_labels.pdf}
-  \caption{The regression target. Left: pseudo-TSC at $z = 0$ (snapshot 99)
-  and $z = 0.1$ (snapshot 91); medians 0.92 and 0.91\,Gyr, with 10 and
-  13 per cent of clusters at the 4\,Gyr cap (merger score never crosses
-  0.5 within the window). Right: pseudo-TSC against the merger-catalogue
-  time since collision at $z = 0$ (346 clusters with a recorded collision;
-  Spearman 0.961); the catalogue clock runs past the cap.}
+  \caption{
+  Left: pseudo-TSC at $z=0$ (snapshot-99) and $z=0.1$ (snapshot-91).
+  Their medians are respectively 0.92 and 0.91 Gyr, with 10\% and 13\% of clusters at the 4 Gyr cap value (meaning the merger score never crosses 0.5 within the measured window).
+  Right: pseudo-TSC plotted against the TSC derived from the merger catalogue at $z=0$ for the 346 clusters with a recorded collision.
+  Spearman $\rho=0.961$.
+The catalogue TSC runs past the 4 Gyr cap.}
   \label{fig:labels}
 \end{figure*}

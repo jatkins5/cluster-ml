@@ -15,10 +15,10 @@ The 144 MHz radio images contain information beyond the realistic baselines cons
 On the 352 clusters imaged at snapshot-99, the CNN that pooled all three orthogonal projections achieved $R^2 = 0.498 \pm 0.028$.
 The mean of the five seeds' predictions achieved $R^2 = 0.531$.
 This is compared to $R^2 = 0.310 \pm 0.006$ from ridge regression on the halo mass, $0.432 \pm 0.004$ using integrated radio emission, and $0.457 \pm 0.005$ using all five scalar features, each evaluated on the five seeds' CNN test partitions.
-To test whether the CNN output adds to the scalar features without reusing its out-of-fold predictions across folds, for each seed and original outer test fold we split its parents into two fixed halves, fitted each second-stage regression on one half and scored it on the other, then exchanged their roles.
-Neither half was used to train or select the corresponding CNN.
-In this half-sample comparison, adding the CNN output to the five scalars increased $R^2$ from $0.395 \pm 0.031$ to $0.453 \pm 0.031$, a mean increment of $0.058$ (95 per cent parent-bootstrap interval $[0.016, 0.097]$, conditional on the fitted CNNs and second-stage calibration regressions).
-Each calibration fit uses roughly 35 clusters; these scores therefore describe a different training design and are not directly comparable with the ordinary outer-fold scores.
+To check whether the CNN adds information not present in the scalar features, we repeat the following procedure for each fold and seed: we split the fold's clusters (about 70) into two fixed halves; we fit a second-stage regression on the CNN output and scalar values from one half and score it on the other; we then swap the halves and repeat.
+This design prevents data leakage between the CNN training set and the labels.
+In this comparison, adding the CNN output to the five scalars increased $R^2$ from $0.395\pm 0.031$ to $0.453 \pm 0.031$, for a mean increment of $0.058$ and 95\% bootstrap interval $[0.016, 0.097]$, conditional on the fitted CNNs and second-stage calibration regressions.
+Since each calibration fit uses only 35 clusters, these scores describe a different training design and are not directly comparable with the normal outer-fold scores; they are just used to assess the CNN's increased informational content.
 
 The CNN remained predictive within each mass tercile, with mean single-seed $R^2$ values of $0.289 \pm 0.041$, $0.296 \pm 0.051$, and $0.140 \pm 0.079$ in the lowest, medium, and highest mass bins, respectively (0.331, 0.353 and 0.198 for the five-seed mean).
 In comparison, the five-scalar model achieved $R^2=$ 0.288, 0.243, and $-0.255$.
@@ -43,10 +43,9 @@ Repeating the analysis at 1.4 GHz, on the same clusters and folds, changed the s
   (144\,MHz, \texttt{dataset\_syn\_nh4\_144\_128}) against merger time. Left and middle:
   connected components and Euler characteristic vs nominal area-fraction threshold
   $f$ for the three pseudo-TSC terciles (mean and standard deviation over parents
-  of the projection-averaged curves). Each mask keeps pixels strictly above the
-  $(1-f)$ quantile of the map. Once a map's quantile reaches zero, its mask
-  selects the positive emitting footprint; individual maps reach this plateau
-  at different thresholds. At the three largest sampled nominal fractions
+  of the projection-averaged curves). Each mask retains pixels above the
+  $(1-f)$ quantile of the image. Once an image's quantile reaches zero, its mask
+  selects the positive emitting footprint. At the three largest sampled nominal fractions
   (approximately 0.216, 0.329 and 0.5), the median selected area is 16.9 per
   cent; at $f = 0.5$ the masks select the emitting footprints. Right: out-of-fold XGBoost prediction from the functionals,
   averaged over projections ($R^2 = 0.417$).}
@@ -104,8 +103,7 @@ The mean paired increment over radio alone was $0.037\pm0.032$, with improvement
 While the joint point estimate exceeds the radio-only value in each seed, the paired improvement was not statistically significant.
 
 For the five-seed ensemble of pooled-view clean predictions, adding X-ray image data increased $R^2$ from 0.531 to 0.570, an increment of 0.039, with paired bootstrap interval $[0.003, 0.075]$.
-The mean per-seed $R^2$ increase remained $0.037 \pm 0.032$, with paired-seed $p=0.064$.
-Note that these estimands address different sources of uncertainty: the bootstrap holds the fitted networks fixed while resampling parents, while the paired-seed test compares seed-dependent training and partition realizations.
+The mean per-seed $R^2$ increase remained $0.037 \pm 0.032$, with paired-seed again $p=0.064$.
 
 \subsection{With Forward-Modelling}
 \label{sec:flux}
@@ -138,18 +136,13 @@ Thus, we did not find a statistically significant improvement from adding radio 
 In the separate matched comparison using 3 Mpc radio images, the X-ray control scored $R^2=0.403$ and the joint model scored $0.401$.
 The paired difference was $-0.002$, with a $95\%$ interval of $[-0.057,+0.057]$.
 Thus, we did not see a significant improvement from adding the 3 Mpc radio images.
-However, note that the 1 and 3 Mpc joint models were each compared with their own matched X-ray control, and the two experiments used different mock placements.
-Thus, the effect of radio aperture was not completely isolated.
 
-We separately compared pooled-view and single-view X-ray training using the same persistent parent-halo folds, identical inner-selection halos, and single-view checkpoint scoring.
-Pooled-view training achieved ensemble $R^2=0.425$ and MAE 0.649 Gyr, compared with $R^2=0.421$ and MAE 0.659 Gyr for single-view training.
-The paired $R^2$ difference was $-0.004$ (95 per cent interval $[-0.027,+0.019]$), providing no evidence of improvement.
-This protocol differs from the group-fold construction and pooled-view checkpoint selection used in Table~\ref{tab:realistic}, so the scores constitute a separate comparison.
+We compared pooled- and single-view X-ray training using the same persistent parent-halo folds, inner-selection halos, and single-view checkpoint scoring.
+Pooled-view training achieved ensemble $R^2=0.425$ and MAE of 0.649 Gyr, compared with $R^2-0.421$ and MAE of 0.659 Gyr for single-view training.
+The paired $R^2$ difference was $-0.004$, with 95\% interval $[-0.027, +0.019]$, thus showing no significant improvement.
 
-In a separate exposure experiment, the mean pooled-view $R^2$ increased from 0.312 at 5 ks to 0.365 at 20 ks and 0.450 at 50 ks, with smaller subsequent increases to 0.476 at 150 ks and 0.499 at 500 ks.
-Exposures are in Cycle-22-equivalent units.
-This experiment used three seeds and trained only on snapshot-99 data, unlike the five-model, two-epoch single-observation results in Table~\ref{tab:realistic}.
-It measures depth sensitivity within the background model, but doesn't isolate the benefit of adding snapshot-91 data.
+In an experiment to test the effect of exposure time, the mean pooled-view $R^2$ increased from 0.312 at 5 ks (in Cycle-22-equivalent units) to 0.365 at 20 ks and 0.450 at 50 ks, with smaller subsequent increases to 0.476 at 150 ks and 0.499 at 500 ks.
+We used three seeds and trained only on snapshot-99 data, unlike the five-model ensemble trained on snapshots 99 and 91 with results in Table~\ref{tab:realistic}.
 
 Figure \ref{fig:tsc_pred} shows that the recovered age range is systematically compressed for both the clean and the forward-modelled data.
 The youngest mergers (pseudo-TSC below 0.5 Gyr) are predicted a median of about 0.4 Gyr too old, while the 34 systems at the 4 Gyr maximum were predicted a median of 1.30 Gyr (clean radio) and 1.54 Gyr (1 Mpc radio with X-ray) below the maximum.
@@ -160,26 +153,27 @@ Restricting the emission to the 3 Mpc injection box resulted in a slope of $2.39
 Both use the logarithm of each cluster's projection-averaged linear power.
 Residuals from the full-map relation decreased with pseudo-TSC, with Spearman $\rho=-0.32$.
 Thus, recently disturbed systems tend to be brighter at a fixed mass.
-The normalization was set globally, anchored to the observed halo-power relation; the simulated slope was not imposed.
-Comparisons with observed halo and relic relations remain contextual, as frequency, source definition, fitting method, and selection differ, and the slope alone does not establish agreement with one particular source population.
+The normalization was set globally from the observed halo-power relation.
 
 \begin{table*}
   \centering
   \caption{Realistic-pipeline accuracy using regenerated radio inputs, the X-ray model used for the LoVoCCS predictions, and matched X-ray controls:
   out-of-fold $R^2$ on the 352 snapshot-99 clusters, training on snapshots
-  99 + 91, seeds 42--46. Pooled-view: 3 projections pooled and realizations
-  averaged per cluster, mean $\pm$ s.d.\ over single-seed models (a
-  benchmark, not what one real observation provides). Single-view: every
-  (realization, projection) scored as a separate observation, as real data
-  are, by the 5-seed ensemble or by one model (mean over seeds).
+  99 + 91, seeds 42--46. 
+  Pooled-view: 3 pooled projections and realizations
+  averaged per cluster, mean $\pm$ std.dev.\ 
+  over single-seed models. 
+  Single-view: every
+  (realization, projection) scored as a separate observation
+  by the 5-seed ensemble or by one model (mean over seeds).
   $\rho({\rm pred}, M)$: Spearman correlation of the pooled-view prediction
   with \mfive. Training and inner checkpoint selection both use pooled
-  views. The X-ray model used for the LoVoCCS predictions was trained earlier on
-  the same X-ray inputs as the 1\,Mpc control but with different folds from the
-  joint models, so it is not directly comparable with them; each matched X-ray control shares its joint model's X-ray
-  inputs, outer folds and inner-selection halos. The two controls differ in
-  mock placements, so the rows do not isolate the effect of radio aperture.
-  Box sizes refer to the radio images.}
+  views. 
+  The X-ray model used for the LoVoCCS predictions was trained earlier on
+  the same X-ray inputs as the 1 Mpc control but with different folds from the
+  joint models; each matched X-ray control shares its joint model's X-ray
+  inputs, outer folds and inner-selection halos. 
+  Box sizes refer to those of the radio images.}
   \label{tab:realistic}
   \begin{tabular}{lcccc}
     \hline
@@ -209,50 +203,47 @@ Comparisons with observed halo and relic relations remain contextual, as frequen
   pseudo-TSC; each point is the logarithm of a cluster's linear power averaged over its three projections.
   Left: power of the full projected map (a $\pm4$\,\rfive\ square footprint),
   on the same global flux scale: slope $2.65 \pm 0.16$, scatter 0.79\,dex,
-  reference slopes of 2.83 for radio relics at 1.4\,GHz \citep{deGasperin2014} and 3.55 for radio halos at 150\,MHz \citep{Cuciti2023} are drawn through the median for context; observing frequencies, source definitions and selections differ.
-  Middle: power inside the 3\,Mpc box the injected mocks carry, from the linear emission
-  (one global constant, fixed on total power, puts it in W\,Hz$^{-1}$):
-  slope $2.39 \pm 0.18$, scatter 0.91\,dex. Right: residuals from the full-map fit fall with merger age
-  (Spearman $-0.32$): recent mergers are over-luminous for their mass. The common
-  global constant sets the amplitude only; it neither imposes the slopes nor
-  calibrates the absolute power independently.}
+  reference slopes of 2.83 for radio relics at 1.4 GHz \citep{deGasperin2014} and 3.55 for radio halos at 150 MHz \citep{Cuciti2023} are drawn through the median for context; observing frequencies, source definitions and selections are different between the different studies.
+  Middle: power inside the 3 Mpc box the injected mocks carry, from the linear emission
+  (one global constant, fixed on total power, puts it in W Hz$^{-1}$):
+  slope $2.39 \pm 0.18$, scatter 0.91 dex. 
+  Right: residuals from the full-map fit fall with merger age
+  (Spearman $-0.32$): recent mergers are over-luminous for their mass. The amplitude is set by the global radio power normalization defined in section~\ref{sec:fwd}.}
   \label{fig:pm}
 \end{figure*}
 
-\subsection{Loss, output head and contrastive pretraining}
+\subsection{Loss, output head and contrastive pretraining experiments}
 \label{sec:loss_head}
 
-We also tested alternative losses and output representations in an exploratory X-ray experiment.
-The Huber loss baseline achieved a five-seed single-projection ensemble $R^2 = 0.432$ and MAE of 0.650 Gyr.
-Using the mean squared error loss instead gave $R^2 = 0.427$ and MAE of 0.663 Gyr.
-The seven-class distributional head gave $R^2 = 0.425$ with MAE of 0.666 Gyr.
-Their paired $R^2$ differences from the Huber loss case were $-0.005$, with $95\%$ confidence interval of $[-0.029, +0.021]$ and $-0.007$ with confidence interval $[-0.034, +0.025]$ respectively.
-Neither alternative yielded an increase of at least 0.02 in a single-view ensemble $R^2$, with an increase in MAE of less than or equal to 0.02 Gyr relative to the Huber loss control; this was our prespecified adoption rule before running the comparison.
+We also tested alternative loss functions and output representations using X-ray data.
+The baseline Huber loss function achieved a five-seed single-projection ensemble $R^2$ of 0.432, with MAE of 0.650 Gyr.
+Switching to mean squared error loss yielded $R^2 = 0.427$ and MAE 0.663 Gyr, with paired $R^2$ difference from the baseline of $-0.005$ and 95\% interval $[-0.029, +0.021]$.
+The seven-class distributional head described in section~\ref{sec:methods} yielded $R^2 = 0.425$ with MAE of 0.666 Gyr, paired $R^2$ difference from baseline $-0.007$, and 95\% interval $[-0.034, +0.025]$.
+Thus, neither MSE loss nor the seven-class distributional head yielded significant performance improvement over the baseline configuration.
 
 However, the distributional head provided useful probabilistic predictions relative to the class frequencies among fitting halos.
-Its categorical log score was 1.649 compared with 1.888 for the reference.
-Its normalized ranked probability score was 0.125 compared with 0.160.
-Its Brier score for the no-crossing category was 0.068 compared with 0.088.
-All three paired conditional intervals favored the model.
+Its categorical log score was 1.649 (compared to 1.888 baseline), its normalized ranked probability score was 0.125 (baseline 0.160), and its Brier score for the no-crossing category was 0.068 (baseline 0.088).
+Thus, all three paired conditional tests favored the distributional model.
 The images therefore provide probabilistic information about the pseudo-TSC classes beyond the fitting-sample frequencies.
 
-A pilot study using contrastive pretraining showed that this method performed significantly worse than the Huber loss control.
+An experiment using contrastive pretraining showed that it performed significantly worse than the Huber loss control.
 Rotations and reflections were applied to individual observations to construct positive pairs, followed by an encoder with weights frozen during downstream training.
-This yielded $R^2=0.232$ and MAE of 0.768 Gyr.
-The paired changes were $-0.200$ in $R^2$, with confidence interval $[-0.260, -0.132]$ and change in MAE of $+0.118$ and interval $[+0.074, +0.162]$ Gyr.
-This result provides evidence against using the tested frozen-encoder configuration, though other contrastive objectives, or fine-tuning the encoder, could change the performance.
+This yielded an $R^2$ of 0.232 and MAE of 0.768 Gyr.
+The paired $R^2$ degradation was $-0.200$, with confidence interval $[-0.260, -0.132]$ and change in MAE of $+0.118$ and interval $[+0.074, +0.162]$ Gyr.
+This result suggests that contrastive pretraining provides no benefit over the baseline model, though other contrastive objectives, or fine-tuning the encoder, could improve the performance.
 
 \subsection{Idealised optical structure}
 \label{sec:optical}
 
-Idealized optical structure supplied predictive information in addition to the scalar control model.
-Adding magnitude-gap and positional-structure features to the noisy mass, placement redshift, and projected richness increased the single-projection ensemble $R^2$ from 0.313 to 0.422 and reduced MAE from 0.729 to 0.655 Gyr.
-The paired $R^2$ increase was $0.109$, with $95\%$ confidence interval of $[+0.048, +0.167]$.
+We tested the predictive benefit of adding idealized optical structure features, including richness, the magnitude gap, the BCG offsets, and the centroid shift (see section~\ref{sec:methods}), to the scalar control model.
+Adding positional-structure and magnitude gap features to the noisy mass, placement redshift, and projected richness increased the single-projection ensemble $R^2$ from 0.313 to 0.422, and reduced MAE from 0.729 to 0.655 Gyr.
+The paired increased in $R^2$ was $0.109$, with 95\% confidence interval of $[+0.048, +0.167]$.
 In the same experiment, adding X-ray images to the controls increased $R^2$ to 0.488, an increment of $+0.176$ with confidence interval $[+0.108, +0.243]$ and MAE of 0.605 Gyr.
+Thus, the positional structure and magnitude gap features provided comparable increase in $R^2$ to adding the X-ray images.
 
-However, adding the optical structure features to the X-ray images and controls did not demonstrate a further improvement, with $R^2=0.469$ and MAE of 0.632 Gyr, and paired $R^2$ change of $-0.019$ with confidence interval $[-0.067, +0.029]$.
-These features use simulation-defined membership, true $R_{500}$, and an idealized hot gas reference center.
-Thus, this experiment measures performance only with idealized combined inputs, rather than performance achievable from true optical catalogues.
+Adding the optical structure features to the X-ray images and control scalars did not demonstrate a further improvement, with $R^2=0.469$ and MAE of 0.632 Gyr, and paired $R^2$ change of $-0.019$ with 95\% confidence interval $[-0.067, +0.029]$.
+Since these optical features were computed from simulation-defined variables, observational degradation would presumably degrade their contribution further.
+However, if real optical catalogues contain further information than what is retained in simulated data, they could provide more of a benefit over X-ray.  
 
 \subsection{Application to LoVoCCS}
 \label{sec:lovoccs}

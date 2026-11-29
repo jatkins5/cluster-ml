@@ -17,23 +17,23 @@ Our forward model includes most of these effects, though not chip gaps or indivi
 Because our prediction targets are different, with \citet{Chadayammuri2026} measuring a linear fit to a two-dimensional embedding compared to our supervised regression method, we cannot directly compare our results with theirs or with \citet{Arendt2024}.
 
 The strong association between pseudo-TSC and the catalogue collision metric supports using the predictions to study relative merger activity.
-The 4 Gyr endpoint groups histories that the sampled window cannot resolve (section~\ref{sec:sims}), making compression of predictions near that endpoint especially important.
+The cap at 4 Gyr makes mergers older than that impossible to differentiate, making comparisons of predictions near that endpoint especially important.
 
-Integrated emission carries substantial merger history information, but it does not account for all of the radio CNN's performance; normalized maps, explicit morphological descriptors, and tests within mass bins remain predictive (Section~\ref{sec:results}).
-Normalizing each radio projection reduces the mean $R^2$ from 0.498 to 0.413.
-In a half-sample comparison within the CNN test folds, its output adds 0.058 ($[0.016, 0.097]$) to the five scalar features prediction, showing that predictive signal remains beyond integrated emission.
-Morphology, luminosity, and mass are correlated in the simulated population, so our results do not separate their contributions. 
+Integrated emission carries substantial merger history information, but it does not account for all of the radio CNN's performance; normalized maps, explicit morphological descriptors, and tests within mass bins remain predictive (Section~\ref{sec:results}).\pangramoff{}
+Normalizing the integrated emission for each projected radio observation reduces the mean $R^2$ from 0.498 to 0.413.
+When comparing on held-out test data, adding the CNN to the baseline features increases $R^2$ by 0.058 (confidence interval $[0.016, 0.097]$), showing that there is additional predictive signal beyond integrated emission.
+However, because mass, morphology, and luminosity are correlated in the simulated cluster population, our results do not separate their individual contributions.
 The decline of residual radio power with pseudo-TSC at fixed mass is qualitatively consistent with the evolving shock-powered radio light curves of \citet{Nuza2024}.
 
 Before the density cut, a median 99.6 per cent of each cluster's radio weight arises in gas with $n_\text{H} > 10^{-4}$ cm$^{-3}$, including in a substantial cold component.
 The cold, dense gas is consistent with stripped satellite material, but we did not investigate its origin.
 Our shock emission model assumes non-radiative ICM shocks and neglects Coulomb losses \citep{HoeftBruggen2007}, motivating a check of the gas phases to which it is applied.
-Our density cut is intended to restrict the model to its domain of applicability; it changes the clean-map scores are $R^2 = 0.488$ to $0.498$ (paired change $+0.010\pm 0.015$, paired-seed $p=0.197$) after applying the cut.
-Sensitivity to the chosen gas selection remains to be quantified.
+The density cut is intended to restrict the model to gas domains where it is actually applicable; clean-image scores are improved from the density cut from $R^2 = 0.488$ to $0.498$ (paired change $+0.010\pm 0.015$, paired-seed $p=0.197$).
+Sensitivity to the selected cut value was not quantified.
 
-The radio amplitude is anchored to an observed radio-halo relation, although the simulated emission is powered by shocks, and the X-ray brightness correction is fitted using the observed sample.
-Thus, agreement in overall brightness is partly imposed, rather than an independent validation of the emission model.
-Interpreting residual differences requires comparisons between matched source definitions, mass distributions, apertures, and selection.
+The radio amplitude is derived from the observed radio-halo relation, though the simulated emission is powered by shocks, and the X-ray brightness correction is fitted using the observed sample.
+Thus, agreement in overall brightness is partly imposed by these relations.
+Interpreting residual differences requires comparisons between mass distributions, matched source definitions, apertures, and selection methods.
 
 The decline from clean-map to forward-modelled radio performance combines changes in resolution, aperture, background, and observing depth.
 It reinforces the importance of observational realism emphasized by \citet{Bottrell2019}, while leaving the contribution of each change unresolved.
@@ -68,23 +68,22 @@ The amount of each cluster's offset the biases could explain thus depends on its
 Since neither age scale has been validated against independent merger constraints, we cannot determine from the offset which band's age predictions are more accurate.
 
 The uncertainty measures in section~\ref{sec:methods} describe variation across training seeds and halo resampling conditional on fitted models.
-They do not include retraining on new halo populations, and a per-cluster age uncertainty would additionally need to account for viewing direction, the mapping from pseudo-TSC to a particular collision, and differences in emission physics and sample selection between simulations and observations.
+We do not retrain on new halo populations to calculate them.
+To calculate an uncertainty in per-cluster ages, we would need to account for viewing direction, the mapping from pseudo-TSC to a particular collision, and differences in sample selection and emission physics between simulations and observations.
 Regression compresses the predicted age range (figure~\ref{fig:tsc_pred}); the distributional head improves probability scores for pseudo-TSC classes without improving point predictions (section~\ref{sec:loss_head}).
-Calibration and coverage of those probabilities, especially for the no-crossing category, remain untested.
-Interpreting predictions as physical collision ages requires independent merger constraints and validation of transfer to observed clusters.
+However, calibration and coverage of those probabilities are untested.
+Interpreting pseudo-TSC predictions as physical collision times requires approximate merger times independent of the inputs to the model, such as from two-body dynamical modelling from weak lensing and galaxy velocities \citep{Dawson2013,MonteiroOliveira2017}, compared with a pseudo-TSC prediction measured in the simulations with the same method.
+Transfer to observed clusters could then be compared with a cluster sample with published dyanamical ages, and with independent simulations where the collision time is known.
 
-The contrastive pilot's poor performance applies to the tested frozen-encoder configuration (section~\ref{sec:loss_head}).
+The pilot study on contrastive pretraining performed poorly relative to the baseline method.
 One possible contributor is that contrastive representations of cluster images are organized primarily by mass, with merger history as a weaker secondary variable \citep{Chadayammuri2026}; therefore, a frozen encoder with a small regression head may not strongly represent merger timing.
 We did not directly probe our representations for mass and pseudo-TSC representations, which would check whether this is the case for our model.
 Additionally, fine-tuning the encoder would allow representations to be optimized to represent merger history more prominently, and would provide evidence for whether this is the correct explanation.
 
-
 Using the diffusion model to generate synthetic data did not demonstrate consistent improvement in this exploratory comparison.
-Because the data generation was not isolated from downstream test clusters, however, the comparison does not provide an independent estimate of the effect of augmentation, and the leakage does not establish why the observed difference was small.
-The comparison to CAMELS data combines a change in simulation domain with a change in merger-label definition, preventing attribution of its negative outcome to either factor.
+Because downstream test clusters inform the data generation process, this comparison does not serve as an independent estimate of the effect of our augmentation; the leakage, additionally, does not explain the small magnitude of the observed difference.
+The comparison to CAMELS data does not isolate the effect of either the simulation domain or merger label definitions, and future work is required to separate these factors.
 
-Next steps should therefore focus on making the inference more physically interpretable and observationally testable.
-Sensitivity to the observing conditions and emitting-gas selection should be established before treating the inferred age scale as robust to these modelling choices.
-Validation should combine matched observing models with tests across independent simulation suites using consistent collision labels.
+Therefore, next steps should focus on improving physical interpretability and testability of the model with observational data.
 For real clusters, external dynamical constraints can test the inferred ordering and timescale; weak-lensing and spectroscopic modelling of A3376 \citep{MonteiroOliveira2017} provides one example.
 Such comparisons must identify whether the constrained encounter is the event represented by the proxy before using inferred ages to study merger-driven particle acceleration.

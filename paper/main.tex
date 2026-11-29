@@ -34,6 +34,13 @@
     \color{blue!65!black}\noindent\textbf{Suggestion: }#1%
     \par\endgroup\smallskip
   \fi}
+% Passages Pangram flagged as AI-generated, marked by scripts/pangram_highlight.py.
+% Set \showpangramfalse to hide; `pangram_highlight.py --clear` removes the markers.
+\newif\ifshowpangram
+\showpangramtrue
+\definecolor{pangramflag}{RGB}{204,0,102}
+\newcommand{\pangramon}{\ifshowpangram\color{pangramflag}\fi}
+\newcommand{\pangramoff}{\ifshowpangram\normalcolor\fi}
 \newcommand{\tsc}{$t_{\rm sc}$}
 \newcommand{\rfive}{$r_{500}$}
 \newcommand{\mfive}{$M_{500}$}
